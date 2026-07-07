@@ -1,0 +1,432 @@
+/* ===== Variables ===== */
+:root {
+  --blush: #f5d0d8;
+  --blush-deep: #e8a0b0;
+  --cream: #fdf8f3;
+  --cream-dark: #f5ebe0;
+  --sage: #8fbc8f;
+  --sage-dark: #5a8f5a;
+  --rose: #d94a7a;
+  --rose-light: #f5a0b8;
+  --text: #4a3f3f;
+  --text-soft: #7a6b6b;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ===== Envelope Overlay ===== */
+.envelope-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--blush) 0%, var(--cream) 50%, var(--cream-dark) 100%);
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.envelope-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope {
+  position: relative;
+  width: 200px;
+  height: 130px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+.envelope-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background: var(--rose-light);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(217, 74, 122, 0.25);
+}
+
+.envelope-body::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-bottom: 55px solid #f0a8b8;
+}
+
+.envelope-body::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-top: 55px solid #e890a0;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-top: 70px solid var(--rose);
+  transform-origin: top center;
+  transition: transform 0.6s ease;
+  z-index: 2;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-label {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--text-soft);
+  white-space: nowrap;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ===== Page ===== */
+.page {
+  min-height: 100vh;
+}
+
+.page.visible {
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== Tulip Garden ===== */
+.tulip-garden {
+  position: relative;
+  height: 55vh;
+  min-height: 320px;
+  max-height: 480px;
+  overflow: hidden;
+}
+
+.garden-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fce8ee 0%, #fdf0f4 40%, var(--cream) 100%);
+}
+
+.garden-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: linear-gradient(180deg, #c8e0c8 0%, #a8d0a8 60%, #8fc08f 100%);
+  border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+}
+
+.tulip {
+  position: absolute;
+  bottom: 8%;
+  transform-origin: bottom center;
+  animation:
+    bloomIn 1.2s ease var(--delay) both,
+    sway 4s ease-in-out var(--sway-delay) infinite;
+}
+
+.tulip--center {
+  left: 50%;
+  transform: translateX(-50%);
+  animation:
+    bloomInCenter 1.2s ease var(--delay) both,
+    swayCenter 4s ease-in-out var(--sway-delay) infinite;
+}
+
+.tulip--far-left  { left: 5%;  }
+.tulip--left      { left: 18%; }
+.tulip--right     { right: 18%; }
+.tulip--far-right { right: 5%;  }
+
+.tulip-svg {
+  width: 80px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.08));
+}
+
+.tulip--center .tulip-svg {
+  width: 100px;
+}
+
+.tulip-svg--small {
+  width: 55px;
+  opacity: 0.85;
+}
+
+.tulip .bloom {
+  transform-origin: center bottom;
+  animation: bloomScale 1.4s ease var(--delay) both;
+}
+
+@keyframes bloomIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bloomInCenter {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(30px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes bloomScale {
+  from { transform: scale(0); }
+  70% { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes swayCenter {
+  0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+  50% { transform: translateX(-50%) rotate(2deg); }
+}
+
+/* Floating petals */
+.petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--rose-light);
+  border-radius: 50% 0 50% 50%;
+  opacity: 0;
+  animation: floatPetal 8s ease-in-out infinite;
+}
+
+.petal:nth-child(1) { left: 15%; animation-delay: 0s; }
+.petal:nth-child(2) { left: 35%; animation-delay: 1.5s; }
+.petal:nth-child(3) { left: 55%; animation-delay: 3s; }
+.petal:nth-child(4) { left: 75%; animation-delay: 0.8s; }
+.petal:nth-child(5) { left: 25%; animation-delay: 4s; }
+.petal:nth-child(6) { left: 85%; animation-delay: 2.2s; }
+
+@keyframes floatPetal {
+  0% {
+    top: 60%;
+    opacity: 0;
+    transform: rotate(0deg) translateX(0);
+  }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.3; }
+  100% {
+    top: 10%;
+    opacity: 0;
+    transform: rotate(360deg) translateX(30px);
+  }
+}
+
+/* ===== Letter Section ===== */
+.letter {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2.5rem 1.75rem 4rem;
+  background: var(--cream);
+  position: relative;
+}
+
+.letter::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--blush-deep), transparent);
+  border-radius: 2px;
+}
+
+.letter-date {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--text-soft);
+  text-align: center;
+  margin-bottom: 1rem;
+  opacity: 0;
+}
+
+.letter-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 600;
+  text-align: center;
+  color: var(--rose);
+  margin-bottom: 2rem;
+  opacity: 0;
+}
+
+.her-name {
+  font-style: italic;
+}
+
+.letter-body {
+  margin-bottom: 2.5rem;
+}
+
+.letter-line {
+  font-size: clamp(1.1rem, 3vw, 1.25rem);
+  margin-bottom: 1.25rem;
+  text-align: justify;
+  hyphens: auto;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.letter-line.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.signature {
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+}
+
+.signature.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.signature-name {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.heart {
+  color: var(--rose);
+  font-size: 1.1rem;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .tulip-garden {
+    height: 45vh;
+    min-height: 260px;
+  }
+
+  .tulip-svg {
+    width: 60px;
+  }
+
+  .tulip--center .tulip-svg {
+    width: 75px;
+  }
+
+  .tulip-svg--small {
+    width: 42px;
+  }
+
+  .letter {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  .letter-line {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

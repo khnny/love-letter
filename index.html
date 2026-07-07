@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Pipay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="envelope-overlay" id="envelopeOverlay">
+    <button class="envelope" id="openEnvelope" aria-label="Open envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-body"></div>
+      <span class="envelope-label">Tap to open</span>
+    </button>
+  </div>
+
+  <main class="page" id="mainContent" hidden>
+    <section class="tulip-garden" aria-hidden="true">
+      <div class="garden-sky"></div>
+      <div class="garden-ground"></div>
+
+      <div class="tulip tulip--left" style="--delay: 0s; --sway-delay: 0s;">
+        <svg viewBox="0 0 80 200" class="tulip-svg">
+          <path class="stem" d="M40 200 Q38 120 40 80" fill="none" stroke="#5a8f5a" stroke-width="3"/>
+          <path class="leaf leaf--left" d="M40 150 Q20 140 25 120 Q35 130 40 150" fill="#6ba86b"/>
+          <path class="leaf leaf--right" d="M40 130 Q60 120 55 100 Q45 110 40 130" fill="#5a9a5a"/>
+          <g class="bloom">
+            <ellipse cx="40" cy="55" rx="14" ry="28" fill="#e85d8a" transform="rotate(-15 40 55)"/>
+            <ellipse cx="40" cy="55" rx="14" ry="28" fill="#f07a9a" transform="rotate(15 40 55)"/>
+            <ellipse cx="40" cy="55" rx="14" ry="28" fill="#f5a0b8"/>
+            <ellipse cx="40" cy="55" rx="8" ry="18" fill="#fce4ec"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="tulip tulip--center" style="--delay: 0.3s; --sway-delay: 0.5s;">
+        <svg viewBox="0 0 80 220" class="tulip-svg">
+          <path class="stem" d="M40 220 Q42 140 40 70" fill="none" stroke="#4a7f4a" stroke-width="3.5"/>
+          <path class="leaf leaf--left" d="M40 170 Q15 155 20 130 Q32 145 40 170" fill="#6ba86b"/>
+          <path class="leaf leaf--right" d="M40 140 Q65 125 60 100 Q48 115 40 140" fill="#5a9a5a"/>
+          <g class="bloom">
+            <ellipse cx="40" cy="45" rx="16" ry="32" fill="#d94a7a" transform="rotate(-20 40 45)"/>
+            <ellipse cx="40" cy="45" rx="16" ry="32" fill="#e86a8a" transform="rotate(0 40 45)"/>
+            <ellipse cx="40" cy="45" rx="16" ry="32" fill="#f08aaa" transform="rotate(20 40 45)"/>
+            <ellipse cx="40" cy="45" rx="9" ry="20" fill="#ffd6e0"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="tulip tulip--right" style="--delay: 0.6s; --sway-delay: 1s;">
+        <svg viewBox="0 0 80 190" class="tulip-svg">
+          <path class="stem" d="M40 190 Q37 110 40 75" fill="none" stroke="#5a8f5a" stroke-width="3"/>
+          <path class="leaf leaf--left" d="M40 145 Q22 135 28 115 Q36 125 40 145" fill="#6ba86b"/>
+          <g class="bloom">
+            <ellipse cx="40" cy="50" rx="13" ry="26" fill="#c94070" transform="rotate(-10 40 50)"/>
+            <ellipse cx="40" cy="50" rx="13" ry="26" fill="#e06088" transform="rotate(10 40 50)"/>
+            <ellipse cx="40" cy="50" rx="13" ry="26" fill="#f090a8"/>
+            <ellipse cx="40" cy="50" rx="7" ry="16" fill="#ffe8ee"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="tulip tulip--far-left" style="--delay: 0.15s; --sway-delay: 0.3s;">
+        <svg viewBox="0 0 60 160" class="tulip-svg tulip-svg--small">
+          <path class="stem" d="M30 160 Q29 100 30 65" fill="none" stroke="#5a8f5a" stroke-width="2.5"/>
+          <g class="bloom">
+            <ellipse cx="30" cy="42" rx="11" ry="22" fill="#e86a8a" transform="rotate(-12 30 42)"/>
+            <ellipse cx="30" cy="42" rx="11" ry="22" fill="#f5a0b8" transform="rotate(12 30 42)"/>
+            <ellipse cx="30" cy="42" rx="6" ry="14" fill="#fce4ec"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="tulip tulip--far-right" style="--delay: 0.45s; --sway-delay: 0.8s;">
+        <svg viewBox="0 0 60 170" class="tulip-svg tulip-svg--small">
+          <path class="stem" d="M30 170 Q31 105 30 70" fill="none" stroke="#5a8f5a" stroke-width="2.5"/>
+          <g class="bloom">
+            <ellipse cx="30" cy="45" rx="11" ry="22" fill="#d94a7a" transform="rotate(-12 30 45)"/>
+            <ellipse cx="30" cy="45" rx="11" ry="22" fill="#f08aaa" transform="rotate(12 30 45)"/>
+            <ellipse cx="30" cy="45" rx="6" ry="14" fill="#ffd6e0"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="petals" aria-hidden="true">
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+      </div>
+    </section>
+
+    <section class="letter">
+      <p class="letter-date" id="letterDate"></p>
+      <h1 class="letter-title">My Dearest <span class="her-name">Pipay</span></h1>
+      <div class="letter-body" id="letterBody">
+        <p class="letter-line">Alam mo, minsan napapaisip ako kung gaano ako kaswerte na dumating ka sa buhay ko. Sa dami ng pwedeng mangyari at sa dami ng taong pwede nating makilala, ikaw pa rin ang naging dahilan kung bakit mas naging masaya at makulay ang bawat araw ko.</p>
+        <p class="letter-line">Thank you for simply being you. Thank you sa pagmamahal mo, sa pag-intindi mo sa akin kahit minsan ang hirap kong intindihin, sa pagiging patient mo, at sa pananatili mo sa tabi ko kahit hindi ako laging perfect. Every little thing you do never goes unnoticed. Kahit simpleng "kumain ka na ba?", "ingat ka," o "good morning" mo lang, malaking bagay na iyon sa akin dahil nararamdaman kong may taong tunay na nagmamalasakit.</p>
+        <p class="letter-line">I admire you more than I can ever explain. Hindi lang dahil maganda ka, kundi dahil sa klase ng tao na pinipili mong maging araw-araw. I admire your kindness, your strength, your determination, and the way you care for the people you love. Ang ganda mong tingnan, pero mas maganda ang puso mo. You inspire me to become a better man—not because you ask me to, but because you make me want to deserve someone as amazing as you.</p>
+        <p class="letter-line">Sa bawat pagkakataong magkasama tayo, pakiramdam ko mas gumagaan ang lahat. Kahit simpleng usapan, tawanan, o tahimik lang tayong magkasama, sapat na iyon para mapasaya ako. Ikaw ang comfort ko, ang safe place ko, at ang isa sa pinakamagandang blessing na ipinagkaloob sa akin.</p>
+        <p class="letter-line">I know I'm not perfect. Nagkakamali rin ako, may mga pagkakataong kulang ako, at minsan hindi ko agad naipapakita kung gaano kita kamahal. Pero sana lagi mong tandaan na every effort I make comes from a heart that truly loves you. I'll continue learning, growing, and becoming a better partner because you are worth every effort.</p>
+        <p class="letter-line">I want you to know that I appreciate everything about you—your love, your time, your sacrifices, your patience, and even the little things you don't realize you're doing for me. Thank you for believing in me, especially during moments when I struggle to believe in myself.</p>
+        <p class="letter-line">No matter what challenges life throws at us, gusto kong maging taong masasandalan mo. Gusto kong iparamdam sa'yo na hindi mo kailangang harapin ang lahat nang mag-isa. I'll celebrate your victories with you, hold your hand during your difficult days, and remind you every single day how valuable and deeply loved you are.</p>
+        <p class="letter-line">If there's one thing I hope you never doubt, it's this: I love you with all my heart. Hindi lang dahil napapasaya mo ako, kundi dahil ikaw mismo ang pipiliin ko—sa mabubuting araw, sa mahihirap na araw, sa mga panahong puno ng tawa, at kahit sa mga panahong tahimik lang tayo. Every version of you is someone I'll always cherish.</p>
+        <p class="letter-line">Thank you for being my Pipay.</p>
+        <p class="letter-line">I promise to keep choosing you, appreciating you, respecting you, and loving you a little more each day.</p>
+        <p class="letter-line">I love you endlessly, today, tomorrow, and always.</p>
+      </div>
+      <p class="signature">
+        <span class="signature-name">Forever yours,<br>Your Love</span>
+        <span class="heart" aria-hidden="true">&#9829;</span>
+      </p>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

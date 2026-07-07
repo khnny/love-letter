@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Playfair Display', Georgia, serif;
+      background: #fdf8f3;
+      color: #4a3f3f;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2.5rem;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 8px 32px rgba(217, 74, 122, 0.12);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #d94a7a;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      color: #7a6b6b;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+      color: #7a6b6b;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e8d0d8;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      font-family: Georgia, serif;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #d94a7a;
+      box-shadow: 0 0 0 3px rgba(217, 74, 122, 0.15);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    button {
+      flex: 1;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary {
+      background: #d94a7a;
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #c94070; }
+
+    .btn-secondary {
+      background: #f5ebe0;
+      color: #4a3f3f;
+    }
+
+    .btn-secondary:hover { background: #ede0d0; }
+
+    .btn-secondary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    #qrcode {
+      display: inline-block;
+      padding: 1rem;
+      background: #fff;
+      border-radius: 8px;
+      min-height: 256px;
+      min-width: 256px;
+      margin-bottom: 1rem;
+    }
+
+    #qrcode:empty::after {
+      content: 'QR code will appear here';
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 224px;
+      color: #ccc;
+      font-family: Georgia, serif;
+      font-size: 0.85rem;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Love Letter QR Code</h1>
+    <p>Paste your GitHub Pages URL below, then download the QR code to print on a card or gift tag.</p>
+
+    <label for="siteUrl">Your live site URL</label>
+    <input
+      type="url"
+      id="siteUrl"
+      placeholder="https://yourusername.github.io/love-letter/"
+      autocomplete="url"
+    >
+
+    <div class="buttons">
+      <button class="btn-primary" id="generateBtn">Generate</button>
+      <button class="btn-secondary" id="downloadBtn" disabled>Download PNG</button>
+    </div>
+
+    <div id="qrcode"></div>
+    <p class="hint">Tip: test the URL on your phone before printing.</p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    var qrInstance = null;
+    var urlInput = document.getElementById('siteUrl');
+    var generateBtn = document.getElementById('generateBtn');
+    var downloadBtn = document.getElementById('downloadBtn');
+    var qrcodeEl = document.getElementById('qrcode');
+
+    generateBtn.addEventListener('click', function () {
+      var url = urlInput.value.trim();
+      if (!url) {
+        alert('Please enter your GitHub Pages URL.');
+        return;
+      }
+
+      if (!url.startsWith('http://') && !url.startsWith('https://')) {
+        url = 'https://' + url;
+        urlInput.value = url;
+      }
+
+      qrcodeEl.innerHTML = '';
+      qrInstance = new QRCode(qrcodeEl, {
+        text: url,
+        width: 256,
+        height: 256,
+        colorDark: '#4a3f3f',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      downloadBtn.disabled = false;
+    });
+
+    downloadBtn.addEventListener('click', function () {
+      var canvas = qrcodeEl.querySelector('canvas');
+      var img = qrcodeEl.querySelector('img');
+
+      var dataUrl;
+      if (canvas) {
+        dataUrl = canvas.toDataURL('image/png');
+      } else if (img) {
+        var c = document.createElement('canvas');
+        c.width = img.naturalWidth || 256;
+        c.height = img.naturalHeight || 256;
+        c.getContext('2d').drawImage(img, 0, 0);
+        dataUrl = c.toDataURL('image/png');
+      } else {
+        alert('Generate a QR code first.');
+        return;
+      }
+
+      var link = document.createElement('a');
+      link.download = 'love-letter-qr.png';
+      link.href = dataUrl;
+      link.click();
+    });
+
+    urlInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') generateBtn.click();
+    });
+  </script>
+</body>
+</html>
